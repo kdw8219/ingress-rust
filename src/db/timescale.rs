@@ -48,12 +48,13 @@ impl TimescaleHandler {
         //heart beat은 batch insert 하면 안된다.
         if let Err(e) = sqlx::query(
             r#"
-            INSERT INTO robot_heartbeat (robot_id, is_alive, timestamp)
-            VALUES ($1, $2, $3)
+            INSERT INTO robot_heartbeat (robot_id, is_alive, stream_ip, timestamp)
+            VALUES ($1, $2, $3, $4)
             "#
         )
         .bind(&hb.robot_id)
         .bind(hb.is_alive)
+        .bind(&hb.stream_ip)
         .bind(ts)
         .execute(&self.pool)
         .await
