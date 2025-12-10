@@ -2,6 +2,8 @@ use rdkafka::{Message, message::OwnedMessage};
 
 use crate::db::timescale;
 use crate::domain::heartbeat;
+use crate::domain::pos;
+use crate::domain::status;
 use anyhow::Result;
 use crate::config::configs::TimeSeriesConfig;
 
@@ -38,6 +40,18 @@ impl DataHandler {
                 println!("try to insert heartbeat");
                 self.timescale_handler.insert_heartbeat(hb).await;
                 println!("end to insert heartbeat");
+            }
+            else if topic == "robot-position" {
+                println!("previously insert position");
+                let pos: pos::Pos = serde_json::from_str(&data)?;
+                self.timescale_handler.insert_pos(pos).await;
+                println!("end to insert position");
+            }
+            else if topic == "robot-status" {
+                println!("previously insert status");
+                let st: status::Status = serde_json::from_str(&data)?;
+                self.timescale_handler.insert_status(st).await;
+                println!("end to insert status");
             }
             else {
                 println!("Unsupported topic: {}", topic);            

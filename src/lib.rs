@@ -8,3 +8,5 @@ pub mod kafka;
 
 // Re-export commonly-used items (optional). Add more `pub use` entries as needed.
 pub use domain::heartbeat;
+pub use domain::pos;
+pub use domain::status;
